@@ -1,0 +1,42 @@
+class Automovil:
+    
+    def __init__(self, marca, modelo, anio):
+        self.marca = marca
+        self.modelo = modelo
+        self.anio = anio
+        self.encendido = False
+        self.kilometraje = 0
+
+    def encender_motor(self):
+        if not self.encendido:
+            self.encendido = True
+            print(f"El {self.marca} {self.modelo} ha sido encendido.")
+        else:
+            print(f"El {self.marca} {self.modelo} ya estaba encendido.")
+
+    def conducir(self, kilometros):
+        if self.encendido:
+            self.kilometraje += kilometros
+            print(f"Has conducido {kilometros} km. Kilometraje total: {self.kilometraje} km.")
+        else:
+            print(f"No puedes conducir el {self.marca} {self.modelo} porque está apagado.")
+
+    def mostrar_informacion(self):
+        estado = "Encendido" if self.encendido else "Apagado"
+        print(f"Auto: {self.marca} {self.modelo} ({self.anio}) | Km: {self.kilometraje} | Motor: {estado}")
+
+
+auto1 = Automovil("Toyota", "Corolla", 2022)
+auto2 = Automovil("Ford", "Mustang", 2020)
+
+auto1.mostrar_informacion()
+auto1.encender_motor()
+auto1.conducir(50)
+auto1.mostrar_informacion()
+
+print("-" * 50)
+
+auto2.mostrar_informacion()
+auto2.encender_motor()
+auto2.conducir(120)
+auto2.mostrar_informacion()
